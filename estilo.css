@@ -1,0 +1,162 @@
+/* Estilos gerais */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f4f4;
+    color: #222;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    padding: 35px 20px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #08783e, #075b32);
+    border-bottom: 5px solid #d62828;
+}
+
+.marca {
+    margin: 0 0 14px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.cabecalho h1 {
+    max-width: 850px;
+    margin: 0 auto 12px;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.2;
+}
+
+.cabecalho h2 {
+    margin: 0;
+    color: #e8e8e8;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+/* Conteúdo principal */
+main {
+    width: 100%;
+    flex: 1;
+}
+
+.galeria {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 20px 50px;
+    text-align: center;
+}
+
+.galeria h3 {
+    margin: 0 0 10px;
+    color: #b51f2b;
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+.introducao {
+    margin: 0 0 28px;
+    color: #555;
+    font-size: 16px;
+}
+
+.artistas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 24px;
+}
+
+.cartao-artista {
+    display: block;
+    overflow: hidden;
+    padding: 10px 10px 16px;
+    color: #222;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cartao-artista:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 17px rgba(0, 0, 0, 0.13);
+}
+
+.cartao-artista img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    margin: 0;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 7px;
+}
+
+.cartao-artista span {
+    display: block;
+    padding-top: 13px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* Rodapé no fundo da página */
+.rodape {
+    width: 100%;
+    margin-top: auto;
+    padding: 17px 15px;
+    text-align: center;
+    color: white;
+    background: #202020;
+    border-top: 4px solid #08783e;
+}
+
+.rodape p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Ajustes para ecrãs pequenos */
+@media (max-width: 500px) {
+    .cabecalho {
+        padding: 28px 16px;
+    }
+
+    .galeria {
+        padding: 28px 16px 40px;
+    }
+
+    .artistas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .cartao-artista img {
+        height: 175px;
+    }
+}
+
+@media (max-width: 350px) {
+    .artistas {
+        grid-template-columns: 1fr;
+    }
+
+    .cartao-artista img {
+        height: 220px;
+    }
+}
